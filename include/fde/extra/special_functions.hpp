@@ -69,5 +69,19 @@ namespace fde{
         }
         return (mu*h/pi) * sum.real();   
     }
+
+    double P2_test_solution(double t, double alpha){
+        return 
+            std::pow( std::pow(t,4) - 1.5 * std::pow(t,0.5*alpha), 2 ); 
+    }
+    double P2_test_function(double t, const State& y, double alpha){
+        return
+            ( 40320.0 / std::tgamma(9.0 - alpha) * std::pow(t, 8.0-alpha) )
+            - (3.0 * std::tgamma(5.0 + 0.5*alpha) / std::tgamma(5.0 - 0.5*alpha)
+                * std::pow(t, 4 - 0.5*alpha) )
+            + (2.25 * std::tgamma(alpha+1))
+            + std::pow( 1.5 * std::pow(t,0.5*alpha) - std::pow(t,4), 3 )
+            - std::pow( y[0], 1.5 );
+    }
 }
 

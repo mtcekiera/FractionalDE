@@ -17,6 +17,9 @@
 #include <tests/P11.hpp>
 #include <tests/P11_extra.hpp>
 #include <tests/P11_extra2.hpp>
+#include <tests/P1_ML_extra.hpp>
 #include <tests/P12.hpp>
 #include <tests/P13.hpp>
 #include <tests/P14.hpp>
+#include <tests/P20.hpp>
+#include <tests/P21.hpp>
