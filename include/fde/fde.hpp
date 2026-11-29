@@ -21,5 +21,6 @@
 #include <tests/P12.hpp>
 #include <tests/P13.hpp>
 #include <tests/P14.hpp>
-#include <tests/P20.hpp>
 #include <tests/P21.hpp>
+#include <tests/P22.hpp>
+#include <tests/P23.hpp>

@@ -13,8 +13,9 @@ int main(){
     // P13();   // time step h vs error
     // P14();
     
-    // P20();
     P21();
+    P22();
+    P23();
 
 
     return 0;
