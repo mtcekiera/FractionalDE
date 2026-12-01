@@ -1,0 +1,1 @@
+nałożyć wszystkie rozwiązania do P2 na wykres, dla 4 różnych kroków
