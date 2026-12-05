@@ -87,11 +87,14 @@ void P14(){
             data_dir / (method.name + ".csv")
         );
         file<<"N,time\n";
-        for (std::size_t k=4; k<=10; k++){
-            const std::size_t N = std::size_t{1} << k;
-            const double time = 
-                P14_single_time(method.solver, N);
-            
+
+        // here final step is k = 12 to reach O(n^2) for time-precision plot
+        for (std::size_t k = 0; k <= 12; k++) {
+
+            const std::size_t N = std::size_t{10} << k;
+
+            const double time = P14_single_time(method.solver, N);
+
             file << N << "," << time << "\n";
         }
     }

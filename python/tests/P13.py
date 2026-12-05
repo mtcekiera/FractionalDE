@@ -46,15 +46,6 @@ RECOMPUTE_EOC = True
 # ============================================================
 
 def calculate_eoc(h, error):
-    """
-    Calculate empirical order of convergence:
-
-        p_i = log(e_i / e_{i-1}) / log(h_i / h_{i-1})
-
-    Assumes h is sorted in ascending order.
-
-    EOC is assigned to the larger step size of each pair.
-    """
 
     h = np.asarray(h, dtype=float)
     error = np.asarray(error, dtype=float)
@@ -83,7 +74,7 @@ def calculate_eoc(h, error):
         if h1 == h2:
             continue
 
-        eoc[i] = np.log(e2 / e1) / np.log(h2 / h1)
+        eoc[i] = np.log2(e2 / e1)
 
     return eoc
 

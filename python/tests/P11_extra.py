@@ -69,5 +69,5 @@ if __name__ == "__main__":
              ],
              xlabel = r"$t$",
              ylabel = r"$ML^{\alpha}_5(t)$",
-             title = "Mittag-Leffler (t-domain)"
+             title = "Mittag-Leffler"
              )

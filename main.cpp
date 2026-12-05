@@ -10,12 +10,12 @@ int main(){
     // P11_extra2();    // ML Gerrappa algorithm vs explicit series calculation
     // P1_ML_extra();    // ML asymptote check
     // P12();
-    // P13();   // time step h vs error
+    P13();   // time step h vs error
     // P14();
     
-    P21();
-    P22();
-    P23();
+    // P21();
+    // P22();
+    // P23();
 
 
     return 0;

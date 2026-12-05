@@ -31,74 +31,95 @@ def load_data(directory):
     }
 
 
-def configure_axes(ax):
+def configure_axes(ax, data, N_min=160):
 
-    N_ticks = [2**k for k in range(4, 11)]
+    N_ticks = sorted({
+        int(N)
+        for df in data.values()
+        for N in df["N"]
+        if N >= N_min
+    })
 
     ax.set_xscale("log", base=2)
     ax.set_xticks(N_ticks)
-    ax.set_xticklabels([str(n) for n in N_ticks])
+    ax.set_xticklabels(N_ticks)
 
-    ax.grid(True, which="both", alpha=0.3)
+    ax.grid(True, which="major", alpha=0.3)
+    ax.grid(True, which="minor", alpha=0.1)
 
-
-def plot_errors(data, column, ylabel, title, filename):
+def plot_errors(
+    data, column, ylabel, title, filename,
+    fit_last=4,
+    N_min=160
+):
 
     fig, ax = plt.subplots(figsize=(9, 6))
 
     for name, df in data.items():
 
+        df = df.sort_values("N")
+
         N = df["N"].to_numpy()
-        error = df[column].to_numpy()
+        values = df[column].to_numpy()
 
         color = COLORS[name]
 
-        valid = np.isfinite(error) & (error > 0)
+        valid = (
+            np.isfinite(values) &
+            (values > 0) &
+            (N >= N_min)
+        )
 
         N_valid = N[valid]
-        error_valid = error[valid]
+        values_valid = values[valid]
 
         if len(N_valid) < 2:
             continue
 
-        # Linear fit in log-log scale
+        # Select the largest N values for fitting
+        N_tail = N_valid[-fit_last:]
+        values_tail = values_valid[-fit_last:]
+
+        # Log-log regression
         a, b = np.polyfit(
-            np.log(N_valid),
-            np.log(error_valid),
+            np.log(N_tail),
+            np.log(values_tail),
             1
         )
 
-        # Numerical data - scatter only
+        # All numerical data
         ax.scatter(
             N_valid,
-            error_valid,
+            values_valid,
             marker="o",
             s=35,
             color=color,
-            zorder=3
+            zorder=3,
+            label=rf"{name} ($q={a:.3f}$)"
         )
 
-        # Fitted power law
+        # Fitted power law, only within the fitted range
         N_fit = np.geomspace(
-            N_valid.min(),
-            N_valid.max(),
+            N_tail.min(),
+            N_tail.max(),
             200
         )
 
-        error_fit = np.exp(b) * N_fit**a
+        values_fit = np.exp(b) * N_fit**a
 
         ax.plot(
             N_fit,
-            error_fit,
-            linestyle="-",
+            values_fit,
+            linestyle="--",
             linewidth=1.5,
-            color=color,
-            label=f"{name} (a = {a:.3f})"
+            color=color
         )
+
+        print(f"{name}: q = {a:.4f}")
 
     ax.set_yscale("log")
 
-    configure_axes(ax)
+    configure_axes(ax, data, N_min)
 
     ax.set_xlabel("Number of time steps $N$")
     ax.set_ylabel(ylabel)
@@ -109,7 +130,6 @@ def plot_errors(data, column, ylabel, title, filename):
 
     fig.savefig(filename, dpi=300)
     plt.close(fig)
-
 
 
 def plot_work_precision(
@@ -216,9 +236,10 @@ if __name__ == "__main__":
     plot_errors(
         data,
         "time",
-        r"$t$ [s]",
-        rf"Execution time",
-        plots_dir / "exec_time.png"
+        r"$\tau$ [s]",
+        "Execution time",
+        plots_dir / "exec_time.png",
+        fit_last=4
     )
     plot_work_precision()
 

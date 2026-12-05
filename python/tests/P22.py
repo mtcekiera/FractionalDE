@@ -35,7 +35,7 @@ COLORS = {
 
 # Fitting configuration
 SKIP_FIT = ()
-MIN_R2 = 0.98
+MIN_R2 = 0.99
 
 # Recalculate EOC from errors instead of reading CSV values
 RECOMPUTE_EOC = True

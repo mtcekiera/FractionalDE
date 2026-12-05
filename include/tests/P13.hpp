@@ -54,17 +54,10 @@ void P13(){
 
             P12Errors previous = {0.0, 0.0};
 
-            std::size_t steps = 9;
-            const double exp_start = -1.0;
-            const double exp_end = -4.0;
-            const double exp_diff = (exp_end - exp_start) / steps;
+            for (std::size_t k = 0; k <= 12; k++) {
 
-            for (std::size_t k = 0; k <= steps; k++) {
-                const double exponent = exp_start + k*exp_diff;
-
-                const double h = std::pow(10, exponent);
-
-                const std::size_t N = static_cast<std::size_t>(std::ceil(T / h));
+                const std::size_t N = std::size_t{10} << k;
+                const double h = T / static_cast<double>(N);
 
                 P12Errors errors = P12_single(
                     method.solver,
@@ -75,9 +68,9 @@ void P13(){
                 );
 
                 file << N << ","
-                     << h << ","
-                     << errors.final_error << ","
-                     << errors.max_error << ",";
+                    << h << ","
+                    << errors.final_error << ","
+                    << errors.max_error << ",";
 
                 // EOC for final error
                 if (k > 0 &&
